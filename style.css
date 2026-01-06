@@ -1,0 +1,121 @@
+:root {
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --nav-text: #1f2937;
+  --nav-hover-bg: #1f2937;
+  --nav-hover-text: #f9fafb;
+  --nav-scrolled-bg: #0f172a;
+  --nav-scrolled-text: #e2e8f0;
+  --transition: 200ms ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  transition: background var(--transition), color var(--transition),
+    padding var(--transition), box-shadow var(--transition);
+}
+
+nav.scrolled {
+  background: var(--nav-scrolled-bg);
+  color: var(--nav-scrolled-text);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+nav .container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  transition: padding var(--transition);
+}
+
+nav.scrolled .container {
+  padding: 12px 20px;
+}
+
+nav .logo {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition),
+    transform var(--transition);
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--nav-hover-bg);
+  color: var(--nav-hover-text);
+  transform: translateY(-1px);
+}
+
+nav.scrolled a:hover,
+nav.scrolled a:focus-visible {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+main {
+  padding-top: 96px;
+}
+
+section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 20px;
+}
+
+section:nth-of-type(odd) {
+  background: #ffffff;
+}
+
+section:nth-of-type(even) {
+  background: #f1f5f9;
+}
+
+h1,
+h2 {
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 12px;
+  max-width: 70ch;
+}
+
